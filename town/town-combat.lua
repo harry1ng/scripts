@@ -56,13 +56,14 @@ game:GetService("StarterGui"):SetCore("SendNotification", {
 
 while true do
     if MedkitGodEnabled then
-        pcall(function() 
-            local args = {
-                "heal",
-                me.Character
-            }
-            me.Character:WaitForChild("Medkit"):WaitForChild("ActionMain"):FireServer(unpack(args))    
-        end)
+        local args = {
+            "heal",
+            me.Character
+        }
+        local medkit = me.Character:FindFirstChild("Medkit")
+        if medkit ~= nil then
+            medkit:FindFirstChild("ActionMain"):FireServer(unpack(args)) 
+        end
     end
     task.wait(delay)
 end
