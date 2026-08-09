@@ -4,9 +4,10 @@ end
 
 local me = game:GetService("Players").LocalPlayer
 local UserInputService = game:GetService("UserInputService")
+local MedkitGodEnabled = false
+local delay = 0.1
 
 function applyGunMods()
-
     for _, Module in next, getgc(true) do
         if type(Module) == "table" and rawget(Module, "waittime") then
             Module.AimSpeed = 0.01
@@ -31,10 +32,37 @@ UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
                 Text = "APPLIED GUN MODS TO INVENTORY"
         })
 	end
-end)
+    if input.KeyCode == Enum.KeyCode.L then
+		MedkitGodEnabled = not MedkitGodEnabled
+        if MedkitGodEnabled then
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "Medkit God [✅]",
+                    Text = "Semigod when holding a medkit."
+            })
+        else
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "Medkit God [❌]",
+                    Text = "Disabled medkit god."
+            })
+        end
 
+	end
+end)
 
 game:GetService("StarterGui"):SetCore("SendNotification", {
 		Title = "TOWN-COMBAT",
-		Text = "EXECUTED. PRESS K TO MOD INVENTORY"
+		Text = "K - GUNMODS, L - TOGGLE MEDKIT GOD"
 })
+
+while true do
+    if MedkitGodEnabled then
+        pcall(function() 
+            local args = {
+                "heal",
+                me.Character
+            }
+            me.Character:WaitForChild("Medkit"):WaitForChild("ActionMain"):FireServer(unpack(args))    
+        end)
+    end
+    task.wait(delay)
+end
