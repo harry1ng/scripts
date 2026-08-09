@@ -1,4 +1,4 @@
-# Scripts I made (or skidded a bit)
+# Scripts I made (some are skidded a bit)
 
 ### town-combat
 ```lua
