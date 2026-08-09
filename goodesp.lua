@@ -17,6 +17,7 @@ game:GetService("StarterGui"):SetCore("SendNotification", {
 local mm2experimental = false
 if (game.PlaceId == 142823291) then
     mm2experimental = true
+    useDisplayNames = false
     game:GetService("StarterGui"):SetCore("SendNotification", {
 		Title = ":D MM2 DETECTED [hESP]",
 		Text = "SHERRIF & MURDERER ESP ENABLED"
