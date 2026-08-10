@@ -1,5 +1,5 @@
 # Credits
-Some code is taken from [Infinite Yield](https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source) by EdgeIY, licensed under an MIT License, included below:
+Some code is taken from [Infinite Yield](https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source) by EdgeIY, which is licensed under an MIT License, included below:
 
 ## INFINITE YIELD LICENSE:
 MIT License
