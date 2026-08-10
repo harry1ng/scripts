@@ -17,5 +17,5 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/hock3rry/scripts/main
 ```
 
 
-# Credits
-Some code taken from [Infinite Yield](https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source) by EdgeIY, licensed under an MIT License
+# <3
+[Open source projects used](credits.md)
